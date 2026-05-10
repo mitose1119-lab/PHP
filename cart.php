@@ -1,8 +1,11 @@
-<?php
-require_once "products.php";
-
+<?php require_once "function.php" ?>
+<?php require_once "products.php";
+$sum = 0;
+foreach ($products as $product) {
+    $price = $product->getPrice() * $_POST[$product->getId()];
+    $sum = $sum + $price;
+}
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -20,20 +23,23 @@ require_once "products.php";
             <h1 class="title">Shopping Cart</h1>
             <div class="carts-container">
                 <?php foreach ($products as $product): ?>
-                    <div class="cart-item">
-                        <div class="flex">
-                            <img class="cart-item-img" src="<?php echo $product->getImage(); ?>">
-                            <div class="cart-item-detail">
-                                <p class="cart-item-title"><?php echo $product->getName(); ?></p>
-                                × <?php echo $product->getPrice(); ?>
-                                </p>
+                    <?php if ($_POST[$product->getId()] > 0): ?>
+                        <div class="cart-item">
+                            <div class="flex">
+                                <img class="cart-item-img" src="<?php echo $product->getImage(); ?>">
+                                <div class="cart-item-detail">
+                                    <p class="cart-item-title"><?php echo $product->getName(); ?></p>
+                                    <p><?php echo $_POST[$product->getId()]; ?>
+                                    × <?php echo displayPrice($product->getPrice()); ?>
+                                    </p>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    <?php endif ?>
                 <?php endforeach ?>
             </div>
             <div class="btn-footer bg-gray">
-                <input class="checkout-btn" type="submit" value="<?php echo $product->getPrice() . "円で決済する"; ?>">
+                <input class="checkout-btn" type="submit" value="<?php echo displayPrice($sum) . "円で決済する"; ?>">
             </div>
         </div>
     </div>

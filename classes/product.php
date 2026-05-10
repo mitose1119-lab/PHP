@@ -26,17 +26,13 @@ class Product
     {
         return $this->price;
     }
-    public function priceWithoutTax()
-    {
-        return $this->price . "円";
-    }
-
+  
     public function getImage()
     {
         return $this->image;
     }
 
-    public function calPriceIncludedTax()
+    private function calPriceIncludedTax()
     {
         $taxRate = 0.1;
         return $this->price * (1 + $taxRate);

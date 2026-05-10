@@ -1,5 +1,6 @@
 <?php
 require_once "classes/product.php";
+//インスタンスを作成
 $products = [
     new Product("avocado", "アボカド", "230","./icons/image_1.jpg"),
     new Product("orange", "オレンジ","250","./icons/image_2.jpg"),

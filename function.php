@@ -1,4 +1,5 @@
-<?php 
+<?php  
+
 function calPriceIncludedTax($price)
 {
     $taxRate = 0.1;
@@ -11,4 +12,4 @@ function displayPrice($price)
     return  $priceIncludeTax."円";
 }
 
-
+?>
