@@ -32,7 +32,7 @@ class Product
         return $this->image;
     }
 
-    private function calPriceIncludedTax()
+    public function calPriceIncludedTax()
     {
         $taxRate = 0.1;
         return $this->price * (1 + $taxRate);
