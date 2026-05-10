@@ -1,6 +1,6 @@
 <?php 
 require_once "products.php";
-require_once "function.php";
+
 ?>
 
 <!DOCTYPE html>
@@ -25,7 +25,7 @@ require_once "function.php";
                             <p class="card-title"><?php echo $product->getName(); ?>
                             </p>
                             <div class="flex justify-between">
-                                <p class="card-price"><?php echo displayPrice($product->getPrice()); ?></p>
+                                <p class="card-price"><?php echo $product->displayPrice(); ?></p>
                                 <input name="<?php echo $product->getId(); ?>" min="0" class="item-number" type="number" value="0">
                             </div>
                         </div>

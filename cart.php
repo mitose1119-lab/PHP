@@ -1,9 +1,12 @@
-<?php require_once "function.php" ?>
+<?php require_once "classes/cart.php" ?>
 <?php require_once "products.php";
-$sum = 0;
-foreach ($products as $product) {
-    $price = $product->getPrice() * $_POST[$product->getId()];
-    $sum = $sum + $price;
+foreach($products as $product){
+
+    Cart::add($product, $_POST[$product->getId()]);
+// $sum = 0;
+// foreach ($products as $product) {
+//     $price = $product->getPrice() * $_POST[$product->getId()];
+//     $sum = $sum + $price;
 }
 ?>
 
@@ -30,7 +33,7 @@ foreach ($products as $product) {
                                 <div class="cart-item-detail">
                                     <p class="cart-item-title"><?php echo $product->getName(); ?></p>
                                     <p><?php echo $_POST[$product->getId()]; ?>
-                                    × <?php echo displayPrice($product->getPrice()); ?>
+                                    × <?php echo $product->displayPrice(); ?>
                                     </p>
                                 </div>
                             </div>
@@ -39,7 +42,7 @@ foreach ($products as $product) {
                 <?php endforeach ?>
             </div>
             <div class="btn-footer bg-gray">
-                <input class="checkout-btn" type="submit" value="<?php echo displayPrice($sum) . "円で決済する"; ?>">
+                <input class="checkout-btn" type="submit" value="<?php echo Cart::calTotalPrice() . "円で決済する"; ?>">
             </div>
         </div>
     </div>
